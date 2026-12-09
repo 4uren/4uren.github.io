@@ -2,291 +2,293 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Auren builds simple, useful mobile apps for everyday life.">
-  <meta name="theme-color" content="#312265">
   <title>Auren</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      color-scheme: dark;
-      --page-bg: #312265;
-      --card-bg: rgba(22, 15, 51, 0.68);
-      --text: #fff;
-      --text-muted: #e2dcf5;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
+    :root {
+      --bg1: #667eea;
+      --bg2: #764ba2;
+      --bg3: #8a63d2;
+      --card-bg: rgba(12, 10, 28, 0.24);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.9);
+      --button-bg: rgba(255, 255, 255, 0.96);
+      --button-text: #5a4fcf;
+      --shadow: rgba(0, 0, 0, 0.32);
     }
 
     body {
-      display: grid;
       min-height: 100vh;
-      min-height: 100svh;
-      place-items: center;
-      margin: 0;
-      padding: clamp(1rem, 5vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+      font-family: "Poppins", Arial, Helvetica, sans-serif;
+      color: var(--text-main);
       background:
-        radial-gradient(ellipse at 12% 12%, #8c95f0 0%, transparent 55%),
-        radial-gradient(ellipse at 87% 83%, #9865cd 0%, transparent 52%),
-        linear-gradient(135deg, #5266cd, var(--page-bg) 55%, #4d307d);
-      background-color: var(--page-bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.12) 0, transparent 20%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07) 0, transparent 18%),
+        radial-gradient(circle at 75% 80%, rgba(255,255,255,0.06) 0, transparent 22%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 180% 180%;
+      animation: gradientMove 14s ease infinite;
     }
 
-    .sky {
+    @keyframes gradientMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before,
+    body::after {
+      content: "";
       position: fixed;
       inset: 0;
-      overflow: hidden;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 9% 64%, #ffffff80 0 1px, transparent 2px),
-        radial-gradient(circle at 17% 27%, #ffffffb3 0 1px, transparent 2px),
-        radial-gradient(circle at 24% 78%, #ffffff66 0 1px, transparent 2px),
-        radial-gradient(circle at 34% 12%, #ffffff66 0 1px, transparent 2px),
-        radial-gradient(circle at 49% 91%, #ffffff80 0 1px, transparent 2px),
-        radial-gradient(circle at 62% 17%, #ffffff99 0 1px, transparent 2px),
-        radial-gradient(circle at 73% 67%, #ffffff80 0 1px, transparent 2px),
-        radial-gradient(circle at 82% 28%, #ffffffb3 0 1px, transparent 2px),
-        radial-gradient(circle at 91% 58%, #ffffff66 0 1px, transparent 2px),
-        radial-gradient(circle at 95% 13%, #ffffff66 0 1px, transparent 2px);
     }
 
-    .meteor {
+    body::before {
+      background-image:
+        radial-gradient(2px 2px at 12% 25%, rgba(255,255,255,0.78), transparent 60%),
+        radial-gradient(1.8px 1.8px at 28% 68%, rgba(255,255,255,0.62), transparent 60%),
+        radial-gradient(2px 2px at 82% 22%, rgba(255,255,255,0.72), transparent 60%),
+        radial-gradient(1.5px 1.5px at 73% 72%, rgba(255,255,255,0.56), transparent 60%),
+        radial-gradient(2px 2px at 55% 40%, rgba(255,255,255,0.48), transparent 60%),
+        radial-gradient(1.5px 1.5px at 40% 84%, rgba(255,255,255,0.5), transparent 60%);
+      opacity: 0.8;
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      background: radial-gradient(circle at center, rgba(255,255,255,0.07), transparent 60%);
+      filter: blur(26px);
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+      to {
+        opacity: 0.92;
+        transform: scale(1.02);
+      }
+    }
+
+    .shooting-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .shooting-stars span {
       position: absolute;
-      top: 21%;
-      left: 14%;
-      width: 5rem;
-      height: 2px;
+      top: -12%;
+      width: 2px;
+      height: 90px;
+      background: linear-gradient(-45deg, rgba(255,255,255,0.95), rgba(255,255,255,0));
       border-radius: 999px;
-      background: linear-gradient(90deg, transparent, #e8e4ff);
+      filter: blur(0.4px);
       opacity: 0;
+      animation: shooting 8s linear infinite;
     }
 
-    .meteor + .meteor {
-      top: 12%;
-      left: 72%;
+    .shooting-stars span:nth-child(1) {
+      left: 18%;
+      animation-delay: 0s;
+    }
+
+    .shooting-stars span:nth-child(2) {
+      left: 52%;
+      animation-delay: 2.8s;
+      height: 75px;
+    }
+
+    .shooting-stars span:nth-child(3) {
+      left: 78%;
+      animation-delay: 5.2s;
+      height: 100px;
+    }
+
+    @keyframes shooting {
+      0% {
+        transform: translateY(0) translateX(0) rotate(45deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      30% {
+        opacity: 1;
+      }
+      68% {
+        transform: translateY(620px) translateX(-320px) rotate(45deg);
+        opacity: 0;
+      }
+      100% {
+        opacity: 0;
+      }
     }
 
     .card {
       position: relative;
-      width: min(100%, 34rem);
-      padding: clamp(2.25rem, 8vw, 4rem) clamp(1.25rem, 6vw, 2.75rem);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: clamp(1.125rem, 4vw, 1.75rem);
-      background: var(--card-bg);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(20, 12, 49, 0.35);
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      padding: 46px 34px 38px;
       text-align: center;
+      border-radius: 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 24px 48px var(--shadow),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: floatIn 0.9s ease, floatIdle 6s ease-in-out infinite;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Optional logo */
+    .logo {
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .logo img {
+      max-width: 84px;
+      max-height: 84px;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 10px 20px rgba(0,0,0,0.25))
+        drop-shadow(0 0 12px rgba(255,255,255,0.08));
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(2.75rem, 9vw, 4.125rem);
-      font-weight: 750;
-      line-height: 1.05;
-      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+      font-size: clamp(2.4rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #ffffff, #ece8ff, #d9d2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .intro {
-      max-width: 28ch;
-      margin: 1rem auto 0;
-      color: var(--text-muted);
-      font-size: clamp(1rem, 3.5vw, 1.125rem);
-      line-height: 1.65;
-      text-wrap: balance;
+    p {
+      max-width: 470px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-soft);
     }
 
-    .store-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.625rem;
-      margin-top: 1.25rem;
-    }
-
-    .store-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 2.875rem;
-      max-width: 100%;
-      border-radius: 0.5rem;
-      color: var(--text);
+    a {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 24px;
+      background: var(--button-bg);
+      color: var(--button-text);
       text-decoration: none;
-    }
-
-    .store-link img {
-      display: block;
-      width: 11rem;
-      max-width: 100%;
-      height: auto;
-    }
-
-    .galaxy-link {
-      gap: 0.625rem;
-      padding: 0.4rem 0.85rem;
-      border: 1px solid #9a9a9a;
-      background: #080808;
-      text-align: left;
-    }
-
-    .galaxy-link:hover {
-      background: #242424;
-    }
-
-    .store-bag {
-      position: relative;
-      flex: 0 0 1.45rem;
-      height: 1.3rem;
-      margin-top: 0.25rem;
-      border-radius: 0.25rem;
-      background: linear-gradient(135deg, #aa62e6, #f772a8);
-    }
-
-    .store-bag::before {
-      position: absolute;
-      top: -0.25rem;
-      left: 50%;
-      width: 0.65rem;
-      height: 0.65rem;
-      transform: translateX(-50%);
-      border: 2px solid #fff;
-      border-bottom: 0;
-      border-radius: 0.5rem 0.5rem 0 0;
-      content: "";
-    }
-
-    .store-label {
-      font-size: 1.0625rem;
+      border-radius: 999px;
       font-weight: 600;
-      line-height: 1.12;
+      letter-spacing: 0.2px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
     }
 
-    .store-label small {
-      display: block;
-      margin-bottom: 0.15rem;
-      font-size: 0.6875rem;
-      font-weight: 500;
-    }
-
-    a:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 4px;
+    a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.26);
+      background: #ffffff;
     }
 
     footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      column-gap: 0.875rem;
-      margin-top: 0.75rem;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      line-height: 1.5;
+      margin-top: 26px;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.2px;
     }
 
-    .privacy-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      padding: 0 0.25rem;
-      border-radius: 0.25rem;
-      color: inherit;
-      text-underline-offset: 0.2em;
-    }
-
-    .privacy-link:hover {
-      color: var(--text);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
+    @media (max-width: 560px) {
       .card {
-        animation: appear 650ms ease-out both;
+        padding: 36px 24px 30px;
+        border-radius: 18px;
       }
 
-      .meteor {
-        animation: shoot 1.35s 400ms ease-out both;
+      .logo img {
+        max-width: 72px;
+        max-height: 72px;
       }
 
-      .meteor + .meteor {
-        animation-delay: 2.1s;
-      }
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(0.6rem);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      p {
+        font-size: 1rem;
       }
     }
 
-    @keyframes shoot {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) rotate(33deg);
-      }
-
-      22% {
-        opacity: 0.8;
-      }
-
-      100% {
-        opacity: 0;
-        transform: translate(22vw, 14vw) rotate(33deg);
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      body::before,
+      .shooting-stars span,
+      .card {
+        animation: none !important;
       }
     }
   </style>
 </head>
-
 <body>
-  <div class="sky" aria-hidden="true">
-    <span class="meteor"></span>
-    <span class="meteor"></span>
+  <div class="shooting-stars">
+    <span></span>
+    <span></span>
+    <span></span>
   </div>
 
-  <main class="card">
+  <div class="card">
+
     <h1>Auren</h1>
-    <p class="intro">We build simple, useful mobile apps for everyday life.</p>
 
-    <nav class="store-links" aria-label="App stores">
-      <a class="store-link" href="https://play.google.com/store/apps/dev?id=7283189535628654972">
-        <img
-          src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-          alt="Browse Auren apps on Google Play"
-          width="646"
-          height="250"
-          referrerpolicy="no-referrer"
-        >
-      </a>
+    <p>
+      We design mobile apps that feel simple, helpful, and genuinely enjoyable to use — every day.
+    </p>
 
-      <a
-        class="store-link galaxy-link"
-        href="https://galaxystore.samsung.com/search?q=auren"
-        aria-label="Find Auren apps on Galaxy Store"
-      >
-        <span class="store-bag" aria-hidden="true"></span>
-        <span class="store-label">
-          <small>Find us on</small>
-          Galaxy Store
-        </span>
-      </a>
-    </nav>
+    <a href="privacy-policy.html">View Privacy Policy</a>
 
-    <footer>
-      <a class="privacy-link" href="privacy-policy.html">Privacy Policy</a>
-      <span>© 2026 Auren</span>
-    </footer>
-  </main>
+    <footer>Made with care · © 2026 Auren</footer>
+  </div>
 </body>
 </html>
