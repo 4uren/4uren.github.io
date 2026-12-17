@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Auren</title>
+  <title>Auren – Simple, helpful mobile apps</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Auren makes simple, helpful mobile apps and games for Android, available on Google Play and Samsung Galaxy Store.">
+  <meta name="theme-color" content="#667eea">
 
   <style>
     * {
@@ -29,13 +29,14 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      overflow: hidden;
+      overflow-x: hidden;
       position: relative;
-      font-family: "Poppins", Arial, Helvetica, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: var(--text-main);
       background:
         radial-gradient(circle at 15% 20%, rgba(255,255,255,0.12) 0, transparent 20%),
@@ -43,6 +44,7 @@
         radial-gradient(circle at 75% 80%, rgba(255,255,255,0.06) 0, transparent 22%),
         linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
       background-size: 180% 180%;
+      background-attachment: fixed;
       animation: gradientMove 14s ease infinite;
     }
 
@@ -78,14 +80,8 @@
     }
 
     @keyframes twinkle {
-      from {
-        opacity: 0.45;
-        transform: scale(1);
-      }
-      to {
-        opacity: 0.92;
-        transform: scale(1.02);
-      }
+      from { opacity: 0.45; transform: scale(1); }
+      to   { opacity: 0.92; transform: scale(1.02); }
     }
 
     .shooting-stars {
@@ -108,41 +104,16 @@
       animation: shooting 8s linear infinite;
     }
 
-    .shooting-stars span:nth-child(1) {
-      left: 18%;
-      animation-delay: 0s;
-    }
-
-    .shooting-stars span:nth-child(2) {
-      left: 52%;
-      animation-delay: 2.8s;
-      height: 75px;
-    }
-
-    .shooting-stars span:nth-child(3) {
-      left: 78%;
-      animation-delay: 5.2s;
-      height: 100px;
-    }
+    .shooting-stars span:nth-child(1) { left: 18%; animation-delay: 0s; }
+    .shooting-stars span:nth-child(2) { left: 52%; animation-delay: 2.8s; height: 75px; }
+    .shooting-stars span:nth-child(3) { left: 78%; animation-delay: 5.2s; height: 100px; }
 
     @keyframes shooting {
-      0% {
-        transform: translateY(0) translateX(0) rotate(45deg);
-        opacity: 0;
-      }
-      8% {
-        opacity: 1;
-      }
-      30% {
-        opacity: 1;
-      }
-      68% {
-        transform: translateY(620px) translateX(-320px) rotate(45deg);
-        opacity: 0;
-      }
-      100% {
-        opacity: 0;
-      }
+      0%   { transform: translateY(0) translateX(0) rotate(45deg); opacity: 0; }
+      8%   { opacity: 1; }
+      30%  { opacity: 1; }
+      68%  { transform: translateY(620px) translateX(-320px) rotate(45deg); opacity: 0; }
+      100% { opacity: 0; }
     }
 
     .card {
@@ -164,38 +135,13 @@
     }
 
     @keyframes floatIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes floatIdle {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-
-    /* Optional logo */
-    .logo {
-      margin: 0 auto 18px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .logo img {
-      max-width: 84px;
-      max-height: 84px;
-      width: auto;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      filter:
-        drop-shadow(0 10px 20px rgba(0,0,0,0.25))
-        drop-shadow(0 0 12px rgba(255,255,255,0.08));
+      50%      { transform: translateY(-5px); }
     }
 
     h1 {
@@ -218,47 +164,74 @@
       color: var(--text-soft);
     }
 
-    a {
-      display: inline-block;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
       margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
       padding: 13px 24px;
-      background: var(--button-bg);
-      color: var(--button-text);
-      text-decoration: none;
       border-radius: 999px;
       font-weight: 600;
       letter-spacing: 0.2px;
+      text-decoration: none;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn-primary {
+      background: var(--button-bg);
+      color: var(--button-text);
       box-shadow: 0 10px 24px rgba(0,0,0,0.22);
     }
 
-    a:hover {
+    .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 14px 28px rgba(0,0,0,0.26);
       background: #ffffff;
     }
 
+    .btn-ghost {
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.55);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .btn:focus-visible,
+    .contact a:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    .contact {
+      margin-top: 22px;
+      font-size: 0.95rem;
+    }
+
+    .contact a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     footer {
-      margin-top: 26px;
+      margin-top: 22px;
       font-size: 0.92rem;
       color: rgba(255,255,255,0.78);
       letter-spacing: 0.2px;
     }
 
     @media (max-width: 560px) {
-      .card {
-        padding: 36px 24px 30px;
-        border-radius: 18px;
-      }
-
-      .logo img {
-        max-width: 72px;
-        max-height: 72px;
-      }
-
-      p {
-        font-size: 1rem;
-      }
+      .card { padding: 36px 24px 30px; border-radius: 18px; }
+      p { font-size: 1rem; }
+      .btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -272,23 +245,29 @@
   </style>
 </head>
 <body>
-  <div class="shooting-stars">
+  <div class="shooting-stars" aria-hidden="true">
     <span></span>
     <span></span>
     <span></span>
   </div>
 
-  <div class="card">
-
+  <main class="card">
     <h1>Auren</h1>
 
     <p>
-      We design mobile apps that feel simple, helpful, and genuinely enjoyable to use — every day.
+      We design mobile apps and games that feel simple, helpful, and genuinely enjoyable to use — every day.
     </p>
 
-    <a href="privacy-policy.html">View Privacy Policy</a>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/developer?id=Auren" target="_blank" rel="noopener">Our apps on Google Play</a>
+      <a class="btn btn-ghost" href="privacy-policy.html">Privacy Policy</a>
+    </div>
+
+    <p class="contact">
+      Questions or feedback? <a href="mailto:devmmf15@gmail.com">devmmf15@gmail.com</a>
+    </p>
 
     <footer>Made with care · © 2026 Auren</footer>
-  </div>
+  </main>
 </body>
 </html>
