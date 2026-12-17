@@ -5,19 +5,19 @@
   <title>Auren – Simple, helpful mobile apps</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Auren designs simple, helpful mobile apps and games.">
-  <meta name="theme-color" content="#03020b">
+  <meta name="theme-color" content="#010107">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --space: #03020b;
+      --space: #010107;
       --text-main: #ffffff;
-      --text-soft: rgba(232, 230, 255, 0.84);
-      --card-bg: rgba(10, 8, 30, 0.38);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --button-text: #3d2fb8;
+      --text-soft: rgba(228, 228, 255, 0.82);
+      --card-bg: rgba(8, 8, 24, 0.42);
+      --card-border: rgba(255, 255, 255, 0.10);
+      --button-text: #2f2a8f;
     }
 
     body {
@@ -33,109 +33,50 @@
       background: var(--space);
     }
 
-    /* ---------- Deep space ---------- */
-    .space { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    /* ---------- Night sky ---------- */
+    .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 
-    /* Faint, far-away nebula clouds on near-black space */
-    .nebula {
-      position: absolute; inset: -25%;
+    /* Almost-black space with the faintest violet haze */
+    .depth {
+      position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 38% 28% at 24% 30%, rgba(108, 62, 200, 0.30), transparent 70%),
-        radial-gradient(ellipse 30% 22% at 78% 22%, rgba(40, 90, 220, 0.22), transparent 70%),
-        radial-gradient(ellipse 36% 26% at 66% 78%, rgba(190, 60, 170, 0.18), transparent 70%),
-        radial-gradient(ellipse 26% 20% at 12% 82%, rgba(30, 150, 200, 0.14), transparent 70%),
-        radial-gradient(ellipse at 50% 50%, #0a0820 0%, #05040f 55%, #020108 100%);
-      filter: blur(14px);
-      animation: drift 60s ease-in-out infinite alternate;
-    }
-
-    /* Milky Way band */
-    .milkyway {
-      position: absolute; left: -40%; right: -40%; top: 30%; height: 36%;
-      background:
-        radial-gradient(ellipse 50% 22% at 50% 50%, rgba(230, 220, 255, 0.16), transparent 70%),
-        radial-gradient(ellipse 70% 40% at 50% 50%, rgba(150, 130, 255, 0.07), transparent 70%);
-      transform: rotate(-22deg);
-      filter: blur(22px);
+        radial-gradient(ellipse 70% 55% at 50% 45%, rgba(40, 36, 90, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 15% 10%, rgba(60, 30, 110, 0.18), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 90% 95%, rgba(20, 50, 110, 0.16), transparent 70%),
+        #010107;
     }
 
     canvas#stars { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    /* Distant spiral galaxy */
-    .galaxy {
-      position: absolute; left: 9%; top: 13%;
-      width: 150px; height: 150px; border-radius: 50%;
-      background:
-        radial-gradient(circle, rgba(255, 245, 230, 0.95) 0%, rgba(255, 220, 200, 0.45) 6%, transparent 14%),
-        conic-gradient(from 0deg, rgba(170, 150, 255, 0) 0deg, rgba(170, 150, 255, 0.35) 40deg, rgba(170, 150, 255, 0) 90deg,
-                       rgba(120, 180, 255, 0.3) 180deg, rgba(120, 180, 255, 0) 230deg, rgba(200, 140, 255, 0.28) 300deg, rgba(200, 140, 255, 0) 360deg);
-      -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
-              mask: radial-gradient(circle, #000 20%, transparent 70%);
-      transform: rotateX(62deg) rotateZ(-30deg);
-      filter: blur(1.5px);
-      opacity: 0.8;
-      animation: spin 120s linear infinite;
-    }
-
-    /* Ringed planet */
-    .planet {
-      position: absolute; right: -70px; bottom: -90px;
-      width: 360px; height: 360px;
-      isolation: isolate;
-    }
-    .planet .body {
-      position: absolute; inset: 0; border-radius: 50%;
-      background:
-        repeating-linear-gradient(-18deg, rgba(255,255,255,0.04) 0 10px, rgba(0,0,0,0.05) 10px 22px),
-        radial-gradient(circle at 32% 28%, #b7a8ff 0%, #6b55e0 28%, #33238f 58%, #140c3d 82%, #07041a 100%);
-      box-shadow:
-        0 0 60px rgba(130, 110, 255, 0.35),
-        0 0 140px rgba(90, 70, 220, 0.25),
-        inset -50px -40px 80px rgba(0, 0, 0, 0.7);
-    }
-    .planet .ring {
-      position: absolute; left: -38%; right: -38%; top: 40%; height: 22%;
+    /* Soft light behind the card, like a distant star */
+    .light {
+      position: absolute; left: 50%; top: 50%;
+      width: 900px; height: 900px; margin: -450px 0 0 -450px;
       border-radius: 50%;
-      border: 10px solid rgba(205, 195, 255, 0.22);
-      box-shadow: 0 0 0 3px rgba(205, 195, 255, 0.10), inset 0 0 0 3px rgba(205, 195, 255, 0.12);
-      transform: rotate(-16deg);
-    }
-    .planet .ring.front {
-      clip-path: inset(50% 0 0 0);
-    }
-
-    /* Small moon */
-    .moon {
-      position: absolute; right: 22%; top: 16%;
-      width: 34px; height: 34px; border-radius: 50%;
       background:
-        radial-gradient(circle at 62% 38%, rgba(0,0,0,0.18) 0 3px, transparent 4px),
-        radial-gradient(circle at 38% 64%, rgba(0,0,0,0.16) 0 4px, transparent 5px),
-        radial-gradient(circle at 35% 32%, #f3f0ff, #b9b2d8 55%, #4c4766 100%);
-      box-shadow: 0 0 18px rgba(220, 215, 255, 0.35), inset -6px -5px 10px rgba(0,0,0,0.55);
-      animation: bob 14s ease-in-out infinite;
+        radial-gradient(circle, rgba(200, 205, 255, 0.16) 0%, rgba(140, 140, 255, 0.08) 22%, rgba(90, 80, 200, 0.03) 45%, transparent 65%);
+      animation: breathe 9s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: .75; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.06); }
     }
 
     .shooting span {
       position: absolute; top: -10%;
-      width: 2px; height: 120px; border-radius: 999px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.95));
-      filter: drop-shadow(0 0 4px rgba(180, 200, 255, 0.9));
+      width: 1px; height: 140px; border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.9));
+      filter: drop-shadow(0 0 3px rgba(190, 205, 255, 0.9));
       opacity: 0;
-      animation: shoot 11s linear infinite;
+      animation: shoot 14s linear infinite;
     }
-    .shooting span:nth-child(1) { left: 30%; animation-delay: 2s; }
-    .shooting span:nth-child(2) { left: 68%; animation-delay: 6s; height: 90px; }
-    .shooting span:nth-child(3) { left: 90%; animation-delay: 9.5s; height: 140px; }
-
-    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-3%, 2%, 0) scale(1.05); } }
-    @keyframes spin { from { transform: rotateX(62deg) rotateZ(-30deg); } to { transform: rotateX(62deg) rotateZ(330deg); } }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+    .shooting span:nth-child(1) { left: 28%; animation-delay: 3s; }
+    .shooting span:nth-child(2) { left: 74%; animation-delay: 10s; height: 110px; }
     @keyframes shoot {
       0%   { transform: translate(0,0) rotate(35deg); opacity: 0; }
-      5%   { opacity: 1; }
-      22%  { opacity: 1; }
-      45%  { transform: translate(-460px, 760px) rotate(35deg); opacity: 0; }
+      4%   { opacity: 1; }
+      16%  { opacity: 1; }
+      34%  { transform: translate(-460px, 760px) rotate(35deg); opacity: 0; }
       100% { opacity: 0; }
     }
 
@@ -145,41 +86,39 @@
       z-index: 1;
       width: 100%;
       max-width: 560px;
-      padding: 50px 34px 38px;
+      padding: 52px 34px 38px;
       text-align: center;
       border-radius: 26px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(10px) saturate(1.2);
-      -webkit-backdrop-filter: blur(10px) saturate(1.2);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      animation: floatIn 1.1s ease both, floatIdle 7s ease-in-out 1.1s infinite;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 80px rgba(150, 150, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: appear 1.4s ease both;
     }
     .card::before {
       content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-      background: linear-gradient(140deg, rgba(169,155,255,.75), rgba(111,211,255,.18) 40%, rgba(255,255,255,0) 60%, rgba(205,70,185,.5));
+      background: linear-gradient(160deg, rgba(255,255,255,.45), rgba(180,190,255,.12) 35%, rgba(255,255,255,0) 60%, rgba(180,190,255,.2));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor; mask-composite: exclude;
     }
-
-    @keyframes floatIn { from { opacity: 0; transform: translateY(20px) scale(.98); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes floatIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
     h1 {
       margin-bottom: 14px;
       font-size: clamp(2.6rem, 8vw, 3.6rem);
       line-height: 1.1;
       font-weight: 800;
-      letter-spacing: 1px;
-      background: linear-gradient(110deg, #ffffff 0%, #ddd5ff 30%, #a6e0ff 50%, #ddd5ff 70%, #ffffff 100%);
-      background-size: 250% 100%;
+      letter-spacing: 1.5px;
+      background: linear-gradient(110deg, #c9ccff 0%, #ffffff 35%, #ffffff 50%, #dfe3ff 65%, #b8bfff 100%);
+      background-size: 260% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(160, 140, 255, 0.45));
-      animation: shimmer 8s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(190, 195, 255, 0.45));
+      animation: catchlight 10s ease-in-out infinite;
     }
-    @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes catchlight { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
     p {
       max-width: 470px;
@@ -197,27 +136,25 @@
       font-weight: 650;
       letter-spacing: .2px;
       text-decoration: none;
-      background: linear-gradient(135deg, #ffffff, #e4ddff);
+      background: linear-gradient(135deg, #ffffff, #e3e5ff);
       color: var(--button-text);
-      box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 10px 30px rgba(120, 100, 255, .45), 0 0 40px rgba(111, 211, 255, .15);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 8px 26px rgba(150, 150, 255, .28), 0 0 40px rgba(200, 205, 255, .18);
       transition: transform .22s ease, box-shadow .22s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 14px 38px rgba(120, 100, 255, .6), 0 0 60px rgba(111, 211, 255, .25); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 12px 32px rgba(150, 150, 255, .4), 0 0 60px rgba(200, 205, 255, .3); }
     a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
     footer {
       margin-top: 24px;
       font-size: .9rem;
-      color: rgba(232,230,255,.6);
+      color: rgba(228,228,255,.55);
       letter-spacing: .2px;
     }
 
     @media (max-width: 560px) {
-      .card { padding: 40px 22px 32px; border-radius: 22px; }
+      .card { padding: 42px 22px 32px; border-radius: 22px; }
       p { font-size: 1rem; }
-      .planet { width: 230px; height: 230px; right: -60px; bottom: -70px; }
-      .galaxy { width: 100px; height: 100px; left: 4%; top: 6%; }
-      .moon { width: 24px; height: 24px; right: 14%; top: 9%; }
+      .light { width: 600px; height: 600px; margin: -300px 0 0 -300px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -226,18 +163,11 @@
   </style>
 </head>
 <body>
-  <div class="space" aria-hidden="true">
-    <div class="nebula"></div>
-    <div class="milkyway"></div>
+  <div class="sky" aria-hidden="true">
+    <div class="depth"></div>
     <canvas id="stars"></canvas>
-    <div class="galaxy"></div>
-    <div class="moon"></div>
-    <div class="planet">
-      <div class="ring back"></div>
-      <div class="body"></div>
-      <div class="ring front"></div>
-    </div>
-    <div class="shooting"><span></span><span></span><span></span></div>
+    <div class="light"></div>
+    <div class="shooting"><span></span><span></span></div>
   </div>
 
   <main class="card">
@@ -253,62 +183,147 @@
   </main>
 
   <script>
-    // Starfield: hundreds of twinkling stars in three depths that drift slowly.
-    // Runs only in the visitor's browser; it loads nothing and sends nothing.
+    // Night sky: thousands of tiny stars, a faint Milky Way of star dust and a few
+    // bright stars with soft sparkle rays. Runs only in the visitor's browser;
+    // it loads nothing and sends nothing.
     (function () {
       var canvas = document.getElementById('stars');
       var ctx = canvas.getContext('2d');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var colors = ['255,255,255', '210,220,255', '255,236,214', '200,190,255', '180,225,255'];
-      var stars = [], w = 0, h = 0, dpr = 1;
+      var tints = ['255,255,255', '255,255,255', '214,224,255', '255,240,224', '226,218,255', '196,226,255'];
+      var dust, stars = [], bright = [], w = 0, h = 0, dpr = 1;
+
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function pick(a) { return a[(Math.random() * a.length) | 0]; }
+
+      // Gaussian-ish offset, so dust gathers along the band's centre line.
+      function band() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+
+      function makeDust() {
+        // Pre-rendered once: the Milky Way and very faint background stars.
+        dust = document.createElement('canvas');
+        dust.width = w * dpr; dust.height = h * dpr;
+        var d = dust.getContext('2d');
+        d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var angle = -0.42, cx = w / 2, cy = h / 2;
+        var len = Math.hypot(w, h), cos = Math.cos(angle), sin = Math.sin(angle);
+        var thick = Math.max(70, Math.min(w, h) * 0.16);
+
+        // Soft glow of the band
+        d.save();
+        d.translate(cx, cy); d.rotate(angle);
+        var g = d.createLinearGradient(0, -thick * 1.6, 0, thick * 1.6);
+        g.addColorStop(0, 'rgba(160,150,255,0)');
+        g.addColorStop(0.5, 'rgba(190,185,255,0.07)');
+        g.addColorStop(1, 'rgba(160,150,255,0)');
+        d.fillStyle = g;
+        d.fillRect(-len, -thick * 1.6, len * 2, thick * 3.2);
+        d.restore();
+
+        // Star dust along the band
+        var n = Math.max(2600, Math.round(w * h / 140));
+        for (var i = 0; i < n; i++) {
+          var along = rnd(-len / 2, len / 2), across = band() * thick;
+          var x = cx + along * cos - across * sin, y = cy + along * sin + across * cos;
+          if (x < 0 || y < 0 || x > w || y > h) continue;
+          d.fillStyle = 'rgba(' + pick(tints) + ',' + rnd(0.05, 0.35) + ')';
+          d.fillRect(x, y, rnd(0.4, 1.1), rnd(0.4, 1.1));
+        }
+        // Faint background stars everywhere
+        var m = Math.max(450, Math.round(w * h / 900));
+        for (var j = 0; j < m; j++) {
+          d.fillStyle = 'rgba(' + pick(tints) + ',' + rnd(0.08, 0.4) + ')';
+          d.beginPath(); d.arc(rnd(0, w), rnd(0, h), rnd(0.3, 0.7), 0, Math.PI * 2); d.fill();
+        }
+      }
 
       function setup() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = canvas.clientWidth; h = canvas.clientHeight;
         canvas.width = w * dpr; canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        var count = Math.min(700, Math.round(w * h / 2600));
+        makeDust();
+
+        // Twinkling stars
         stars = [];
+        var count = Math.min(650, Math.max(260, Math.round(w * h / 2400)));
         for (var i = 0; i < count; i++) {
-          var depth = Math.random();
           stars.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: depth < 0.75 ? 0.4 + Math.random() * 0.6 : depth < 0.95 ? 0.9 + Math.random() * 0.7 : 1.5 + Math.random() * 0.9,
-            speed: 0.004 + depth * 0.03,
-            phase: Math.random() * Math.PI * 2,
-            rate: 0.6 + Math.random() * 1.8,
-            base: 0.35 + Math.random() * 0.55,
-            c: colors[(Math.random() * colors.length) | 0],
-            glow: depth > 0.95
+            x: rnd(0, w), y: rnd(0, h),
+            r: Math.random() < 0.85 ? rnd(0.5, 1.0) : rnd(1.0, 1.6),
+            base: rnd(0.35, 0.95), rate: rnd(0.4, 2.2), phase: rnd(0, 6.28),
+            c: pick(tints)
+          });
+        }
+
+        // A few bright stars with sparkle rays
+        bright = [];
+        var bcount = Math.max(6, Math.min(14, Math.round(w * h / 90000)));
+        for (var k = 0, tries = 0; k < bcount && tries < 500; tries++) {
+          var bx = rnd(0.04, 0.96) * w, by = rnd(0.04, 0.96) * h;
+          // Keep sparkles away from the card so the text stays easy to read.
+          if (Math.abs(bx - w / 2) < Math.min(320, w * 0.48) && Math.abs(by - h / 2) < 230) continue;
+          k++;
+          bright.push({
+            x: bx, y: by,
+            r: rnd(1.3, 2.2), ray: rnd(8, 18),
+            rate: rnd(0.25, 0.7), phase: rnd(0, 6.28),
+            c: pick(['255,255,255', '214,224,255', '255,236,214', '226,218,255'])
           });
         }
       }
 
+      function sparkle(s, a) {
+        var glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 7);
+        glow.addColorStop(0, 'rgba(' + s.c + ',' + (0.55 * a) + ')');
+        glow.addColorStop(1, 'rgba(' + s.c + ',0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 7, 0, Math.PI * 2); ctx.fill();
+
+        var len = s.ray * (0.75 + 0.25 * a);
+        var gh = ctx.createLinearGradient(s.x - len, s.y, s.x + len, s.y);
+        gh.addColorStop(0, 'rgba(' + s.c + ',0)');
+        gh.addColorStop(0.5, 'rgba(' + s.c + ',' + (0.8 * a) + ')');
+        gh.addColorStop(1, 'rgba(' + s.c + ',0)');
+        ctx.fillStyle = gh;
+        ctx.fillRect(s.x - len, s.y - 0.5, len * 2, 1);
+
+        var gv = ctx.createLinearGradient(s.x, s.y - len, s.x, s.y + len);
+        gv.addColorStop(0, 'rgba(' + s.c + ',0)');
+        gv.addColorStop(0.5, 'rgba(' + s.c + ',' + (0.8 * a) + ')');
+        gv.addColorStop(1, 'rgba(' + s.c + ',0)');
+        ctx.fillStyle = gv;
+        ctx.fillRect(s.x - 0.5, s.y - len, 1, len * 2);
+
+        ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a + 0.2) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+
       function draw(t) {
+        var time = t / 1000;
         ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(dust, 0, 0, w, h);
+
         for (var i = 0; i < stars.length; i++) {
           var s = stars[i];
-          if (!still) {
-            s.y -= s.speed;
-            if (s.y < -2) { s.y = h + 2; s.x = Math.random() * w; }
-          }
-          var a = still ? s.base : s.base * (0.65 + 0.35 * Math.sin(t / 1000 * s.rate + s.phase));
-          if (s.glow) {
-            var g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
-            g.addColorStop(0, 'rgba(' + s.c + ',' + (a * 0.5) + ')');
-            g.addColorStop(1, 'rgba(' + s.c + ',0)');
-            ctx.fillStyle = g;
-            ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 5, 0, Math.PI * 2); ctx.fill();
-          }
+          var a = still ? s.base : s.base * (0.55 + 0.45 * Math.sin(time * s.rate + s.phase));
           ctx.fillStyle = 'rgba(' + s.c + ',' + a + ')';
           ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        for (var k = 0; k < bright.length; k++) {
+          var b = bright[k];
+          sparkle(b, still ? 0.85 : 0.6 + 0.4 * Math.sin(time * b.rate + b.phase));
         }
         if (!still) requestAnimationFrame(draw);
       }
 
+      var resizeTimer;
       setup();
-      window.addEventListener('resize', setup);
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () { setup(); if (still) draw(0); }, 150);
+      });
       requestAnimationFrame(draw);
     })();
   </script>
